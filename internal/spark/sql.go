@@ -10,6 +10,7 @@ import (
 	"github.com/Tnsor-Labs/brokoli-plugin-go/action"
 	"github.com/Tnsor-Labs/brokoli-plugin-go/config"
 	"github.com/Tnsor-Labs/brokoli-plugin-go/rest"
+	"github.com/Tnsor-Labs/brokoli-plugin-go/script"
 )
 
 type sqlConfig struct {
@@ -24,7 +25,7 @@ func readSQL(raw json.RawMessage) (*sqlConfig, error) {
 	if err := config.Decode(raw, c); err != nil {
 		return nil, err
 	}
-	if c.statements = split(c.SQL); len(c.statements) == 0 {
+	if c.statements = script.Split(c.SQL, script.Dialect{NestedComments: true, Blocks: true}); len(c.statements) == 0 {
 		return nil, errors.New("sql has no statement")
 	}
 	return c, c.problem()

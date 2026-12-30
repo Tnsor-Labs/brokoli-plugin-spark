@@ -44,7 +44,7 @@ which builds it from this repository. To install one that you built yourself:
 
 ```bash
 scripts/package.sh linux/amd64
-brokoli plugins install dist/spark-0.1.0.bkg
+brokoli plugins install dist/spark-0.1.1.bkg
 ```
 
 The node types are `spark_job` and `spark_sql`.
